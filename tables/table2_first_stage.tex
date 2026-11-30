@@ -1,0 +1,24 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Table 2: Dependent variable is share of months with bombing/artillery},
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+note{ }={Bandwidth 0.2 ; weights oweight20; SEs clustered by village; controls: RD slopes by threshold and side, threshold dummies, quarter FE, question-answer dummies.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-6}{solid, black, 0.05em},
+hline{4}={1-6}{solid, black, 0.05em},
+hline{1}={1-6}{solid, black, 0.08em},
+hline{7}={1-6}{solid, black, 0.08em},
+column{2-6}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) t+1 & (2) t & (3) t-1 & (5) Post & (6) Pre \\
+Below & 0.054*** & 0.011 & -0.002 & 0.044*** & 0.020 \\
+& (0.014) & (0.011) & (0.018) & (0.013) & (0.016) \\
+Num.Obs. & 12188 & 12259 & 11382 & 12206 & 11427 \\
+Clusters & 2261 & 2277 & 2196 & 2265 & 2201 \\
+Mean & 0.27 & 0.30 & 0.32 & 0.26 & 0.36 \\
+\end{talltblr}
+\end{table}

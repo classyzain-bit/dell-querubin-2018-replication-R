@@ -1,0 +1,25 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Table 4: 2SLS effect of bombing (instrument: below threshold)},
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+note{ }={Bandwidth 0.2 ; weights oweight20; SEs clustered by village; controls: RD slopes by threshold and side, threshold dummies, quarter FE, question-answer dummies.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-12}{solid, black, 0.05em},
+hline{4}={1-12}{solid, black, 0.05em},
+hline{1}={1-12}{solid, black, 0.08em},
+hline{8}={1-12}{solid, black, 0.08em},
+column{2-12}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) Security LCA (t+1) & (2) Security LCA (cum) & (3) Armed VC present & (4) Village guerrilla squad & (5) VC main force squad & (6) VC base nearby & (7) VC attack on hamlet & (8) VC infrastructure active & (9) \% HH participate in VC & (10) VC propaganda drive & (11) VC extorts population \\
+Bombing & -0.676** & -0.645** & 0.571* & 1.029* & 0.639 & 1.138** & 0.328+ & 0.977* & 0.159+ & 0.279 & 0.892* \\
+& (0.249) & (0.249) & (0.224) & (0.440) & (0.391) & (0.434) & (0.185) & (0.389) & (0.096) & (0.181) & (0.422) \\
+Num.Obs. & 12188 & 12206 & 12189 & 11923 & 11924 & 11925 & 12149 & 11921 & 11914 & 12139 & 11904 \\
+Clusters & 2261 & 2265 & 2263 & 2204 & 2204 & 2205 & 2262 & 2198 & 2200 & 2260 & 2195 \\
+Mean & 0.65 & 0.68 & 0.19 & 0.38 & 0.39 & 0.22 & 0.16 & 0.25 & 0.03 & 0.09 & 0.27 \\
+F stat (first stage) & 14.43 & 12.13 & 11.90 & 10.03 & 10.18 & 10.04 & 11.46 & 10.41 & 11.77 & 11.44 & 10.43 \\
+\end{talltblr}
+\end{table}
