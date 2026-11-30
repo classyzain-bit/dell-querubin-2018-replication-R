@@ -48,6 +48,31 @@ My R estimates reproduce the paper's headline numbers.
 
 The small difference in first-stage F-statistics (14.4 vs 14.9) most likely comes from differences in how R and Stata apply small-sample corrections to clustered standard errors.
 
+### First stage: bombing jumps at the threshold
+
+Hamlets just below a threshold (left of the dashed line) were bombed more in the following quarter than hamlets just above it.
+
+![First stage: bombing in the next quarter](figures/fig_bomb_immed.png)
+
+![First stage: cumulative bombing until US withdrawal](figures/fig_bomb_cum.png)
+
+### Effect on security
+
+Hamlets just below the threshold, which were bombed more, end up with lower security scores.
+
+![Security score (cumulative)](figures/fig_sec_p1_cum.png)
+
+### Effects on Viet Cong activity and local governance
+
+| | |
+|---|---|
+| ![Armed VC present](figures/fig_en_pres_cum.png) | ![Active VC infrastructure](figures/fig_vc_infr_vilg_cum.png) |
+| *Armed Viet Cong present* | *Active Viet Cong infrastructure* |
+| ![Village committee](figures/fig_village_comm_cum.png) | ![Primary school access](figures/fig_prim_access_cum.png) |
+| *Village committee filled* | *Primary school access* |
+| ![Civic organisation participation](figures/fig_civic_org_part_cum.png) | ![US-initiated attacks](figures/fig_fw_init_cum.png) |
+| *Participation in civic organisations* | *US-initiated attacks* |
+
 ## Validity checks
 
 | Check | What it tests | Result |
@@ -58,11 +83,36 @@ The small difference in first-stage F-statistics (14.4 vs 14.9) most likely come
 | Bandwidth sensitivity (0.10 to 0.30) | Results should not depend on one bandwidth | ✅ First stage significant throughout; security effect negative at every bandwidth |
 | Density test (`rddensity`) | No bunching of hamlets on one side of the cutoff | ⚠️ See open issues |
 
+### Placebo: no jump in bombing before the score was assigned
+
+| | |
+|---|---|
+| ![Bombing in quarter t](figures/fig_bomb_t.png) | ![Bombing in quarter t-1](figures/fig_bomb_tm1.png) |
+| *Same quarter (t)* | *Previous quarter (t−1)* |
+
+![Pre-period bombing](figures/fig_bomb_pre.png)
+
+### Bandwidth sensitivity
+
+Estimates and 95% confidence intervals across bandwidths from 0.10 to 0.30. The grey line marks the paper's bandwidth (0.2).
+
+![Bandwidth sensitivity](figures/fig_bandwidth_sensitivity.png)
+
+### Placebo cutoffs
+
+Estimates at fake thresholds (grey) next to the true threshold (black).
+
+![Placebo cutoffs](figures/fig_placebo_cutoffs.png)
+
+### Density of the running variable
+
+![Density test](figures/fig_density.png)
+
 ## Open issues
 
 Being transparent about what does not yet line up:
 
-1. **Density test.** `rddensity` rejects continuity (T = 2.98, p = 0.003). The running variable is built from discrete survey answers, so it piles up at particular values on both sides of the cutoff. The test assumes a smooth running variable, so this heaping may produce a false positive. I am investigating this.
+1. **Density test.** `rddensity` rejects continuity (T = 2.98, p = 0.003). The running variable is built from discrete survey answers, so it piles up at particular values on both sides of the cutoff (the spikes in the density plot above). The test assumes a smooth running variable, so this heaping may produce a false positive. I am investigating this.
 2. **`rdrobust` cross-check.** A plain `rdrobust` estimate without the question-answer controls does not reproduce the first stage. The controls are central to the design: once the survey answers are held fixed, rounding is the only remaining variation. A version that partials out the controls first is in progress.
 3. **Not yet translated:** the 1969 placebo columns of Table 2 (`plac69.do`), and the Marines-vs-Army boundary analysis.
 
