@@ -1,0 +1,30 @@
+Data folder: /Users/zainahmad/Downloads/ReplicationFiles
+
+=== PART 1: Building the data ===
+Merged lca_q_all.dta into the outcome panel: 174456 rows
+Merged hes_outcomes.dta into the outcome panel: 174456 rows
+Merged sitra_all.dta into the outcome panel: 174456 rows
+Merged TFES_HAMLET_PANEL_QUARTERLY.dta into the outcome panel: 174456 rows
+Merged nasva_yq.dta into the outcome panel: 174456 rows
+Merged pop_g.dta into the outcome panel: 174456 rows
+Question-answer controls (vmb22-vt54): 249 variables
+Hamlets: immediate sample 12189, cumulative sample 12207
+min_dist range in main sample: -0.2 to 0.2; share below = 0.478
+Check: above==1 should mean min_dist>=0. Share consistent: 1
+
+=== PART 2: Table 2 (first stage and bombing placebos) ===
+Table 2 columns 4 and 7 (1969 placebos, plac69.do) are not translated.
+
+=== PART 2: Table 4 (2SLS effect of bombing) ===
+
+=== PART 3a: Table 1 (balance) ===
+Balance: 4 of 86 coefficients significant at 5% (about 4.3 expected by chance).
+
+=== PART 3b: Density test ===
+rddensity: T = 2.977, p = 0.003
+
+=== PART 3c: Bandwidth sensitivity ===
+
+=== PART 3d: Placebo cutoffs ===
+
+=== Comparison with the paper ===
